@@ -1,61 +1,62 @@
-# 🧑‍💻 JobBot
+# 🔎 V6 Jobs – Desktop-App zur Jobsuche & Bewerbungsverwaltung
 
-Ein Desktop-Tool zur **Jobsuche über die Arbeitsagentur-API**.
-Mit **Tkinter GUI**, **SQLite-Datenbank**, CSV-Export und eigenem **Desktop-Icon**.
+Eine Desktop-Anwendung auf Python- und `tkinter`-Basis zur gezielten Jobsuche über die Schnittstelle (V6) der Bundesagentur für Arbeit – inklusive lokaler Merkliste, automatischer Bewerbungsordner-Erstellung und CSV-Export.
 
----
+## ✨ Funktionen
 
-## 🚀 Features
-- 🔍 **Jobsuche** über die offizielle [BA Jobsuche API](https://jobsuche.api.bund.dev/)
-- 📊 **Dashboard** mit Tkinter (Suchfeld, Ergebnistabelle, Links)
-- 💾 Speicherung der Ergebnisse in **SQLite** (`jobbot.db`)
-- 📂 **Export** nach CSV
-- 🗄️ Integrierter **SQL Viewer**
-- 🖼️ Eigene **Icons** (JobBot, Lupe)
+- **🔍 Gezielte V6-Jobsuche:** Filter nach Suchbegriff, Ort, Umkreis (bis `100 km`), Trefferanzahl, Angebotsart (`Arbeit`, `Selbstständigkeit`, `Ausbildung`, `Praktikum`), Veröffentlichungszeitraum sowie Optionen für Zeitarbeit, private Arbeitsvermittler und Homeoffice.
 
----
-### JobBot/
-#### api.py - Anbindung an die Arbeitsagentur
-#### dashboard.py - eine kleine Benutzeroberfläche, Tkinter GUI
-#### models.py - gefundene Jobs im SQLite Format
-#### sql_viewer.py - einfacher SQL Viewer, Schnellabfragen
-#### main.py - Startpunkt der App
-#### icons.py - icons selbst erstellen
-#### jobbot.db - Datenbank wird automatisch erstellt
-#### JobBot_Start.bat - JobBot vom Desktop starten
----
-## 📦 Installation
+- **⭐ Merkliste & Status-Tracking:** Übernahme ausgewählter Stellen in eine persistente lokale Merkliste (`merkliste_jobs.csv`) mit Statusverwaltung (*Gemerkt*, *Beworben*, *Vorstellungsgespräch*, *Absage*).
 
-### Voraussetzungen
-- **Python 3.13** oder neuer
-- Bibliotheken/bash:
-  requests,
-  pandas,
-  pillow, ...
+- **📁 Automatische Bewerbungsordner:** Legt per Klick für jede Stelle einen durchnummerierten Unterordner (`001_YYYY-MM-DD_Firma_Titel/`) samt vorausgefülltem Anschreiben-Entwurf an und öffnet diesen direkt.
 
-## Projektstruktur
+- **📊 Excel-kompatibler CSV-Export:** Exportiert die gesamte Bewerbungsübersicht als saubere CSV-Datei (`;`-getrennt, UTF-8-SIG).
 
-### JobBot/
-#### │── api.py
-#### │── dashboard.py
-#### │── models.py
-#### │── sql_viewer.py
-#### │── main.py
-#### │── icons.py
-#### │── jobbot.db
-#### │── JobBot_Start.bat
-#### │── README.md
+- **🔗 Direkt-Links:** Doppelklick auf einen Eintrag öffnet die jeweilige Stellenanzeige direkt im Browser.
 
----
-📝 Lizenz
+## 📁 Projektstruktur
 
-Dieses Projekt ist zu Lernzwecken gedacht.
-Keine Garantie für Vollständigkeit oder Funktionalität.
+```text
+V6_Jobs_desktop_app/
+├── main.py                      # Einstiegspunkt zum Starten des Dashboards
+├── dashboard.py                 # Benutzeroberfläche (SplashScreen, Such-Tab & Merkliste-Tab)
+├── suche.py                     # Übersetzung der Suchfilter & Aufbereitung der API-Ergebnisse
+├── merkliste.py                 # CSV-Speicherung, Bewerbungsordner-Generator & Export
+├── make_icon.py                 # Hilfsskript zur Erstellung des Anwendungs-Icons
+├── start_v6_jobs.bat            # Windows-Starter ohne Konsolenfenster
+├── data/
+│   └── Quellen/
+│       └── arbeitsagentur.py    # Anbindung an die BA-Jobsuche-API (V6)
+├── img/
+│   ├── v6_jobs.ico              # Anwendungs-Icon
+│   └── v6_jobs_logo.png         # Logo für den Startbildschirm
+├── requirements.txt             # Benötigte Python-Pakete
+├── .gitignore                   # Schließt persönliche Bewerbungsdaten & Cache aus
+└── README.md                    # Projektdokumentation
+```
+
+## 🚀 Installation & Start
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
+
+Unter Windows lässt sich die Anwendung alternativ direkt per Doppelklick über **`start_v6_jobs.bat`** starten.
 
 ---
 
-Viel Freude!
+<!-- ```bash
+<p align="center">
+  <em><strong>KISS-IT</strong> – Hobby-Projekt für Automatisierung, APIs und einfache technische Lösungen.</em><br><br>
+  Made with ❤️
+</p>
+``` -->
 
-Keela-prog
+### KISS-IT
 
+*Hobby-Projekt für Automatisierung, APIs und einfache technische Lösungen.*
 
+```bash
+                                Made with ❤️
+```

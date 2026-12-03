@@ -18,12 +18,15 @@ ENV/
 *.tmp
 *.bak
 
+# Bewerbungen persönliche Unterlagen ignorieren
+Bewerbungen/
+
 # CSV/Export-Dateien
 *.csv
 
 # Icon- und generierte Dateien
-*.ico
-*.png
+# *.ico
+# *.png
 
 # Betriebssystem-spezifisch
 .DS_Store
